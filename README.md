@@ -2,9 +2,6 @@
 
 Host-CLI contract for AI-assistant hooks
 
-axon is pre-1.0 (`0.x.y-alpha.N`): breaking changes are expected between
-alpha releases.
-
 <p align="center">
     <a href="https://github.com/hop-top/poly-axon/releases"><img src="https://img.shields.io/github/v/release/hop-top/poly-axon?sort=semver" alt="Release"/></a>
     <a href="https://pkg.go.dev/hop.top/axon?tab=doc"><img src="https://pkg.go.dev/badge/hop.top/axon.svg" alt="GoDoc"/></a>
@@ -12,6 +9,8 @@ alpha releases.
     <a href="https://github.com/hop-top/poly-axon/blob/main/LICENSE"><img src="https://img.shields.io/github/license/hop-top/poly-axon" alt="License"/></a>
     <a href="https://github.com/hop-top/12-factor-ai-cli-apps"><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/hop-top/axon/main/.12fc.json" alt="12-factor AI-CLI"/></a>
 </p>
+
+> **Status:** Active development. Usable today, with some rough edges as features evolve.
 
 ## Table of contents
 
