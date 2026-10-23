@@ -17,7 +17,8 @@ keywords = [
   "json-schema",
 ]
 authors = [
-  { name = "Idea Crafters LLC", email = "lab@ideacrafters.com" },
+  { name = "Idea Crafters LLC", email = "open@ideacrafters.com" },
+  { name = "Jad Bitar" },
 ]
 dependencies = [
   "jsonschema>=4.23.0",
