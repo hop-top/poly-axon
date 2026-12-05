@@ -1,0 +1,12 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "antigravity UserPromptSubmit allow",
+  "type": "object",
+  "required": [],
+  "additionalProperties": false,
+  "properties": {
+    "injectSteps": {
+      "type": "array"
+    }
+  }
+}

@@ -4,6 +4,7 @@ package hosts
 
 import (
 	"hop.top/axon/hooks"
+	"hop.top/axon/hooks/hosts/antigravity"
 	"hop.top/axon/hooks/hosts/claude"
 	"hop.top/axon/hooks/hosts/codex"
 	"hop.top/axon/hooks/hosts/gemini"
@@ -11,6 +12,7 @@ import (
 )
 
 func init() {
+	hooks.Register(antigravity.New())
 	hooks.Register(claude.New())
 	hooks.Register(gemini.New())
 	hooks.Register(codex.New())

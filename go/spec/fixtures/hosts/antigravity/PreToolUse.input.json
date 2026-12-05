@@ -1,0 +1,13 @@
+{
+  "hookEventName": "PreToolUse",
+  "conversationId": "00000000-0000-4000-8000-000000000000",
+  "rootConversationId": "00000000-0000-4000-8000-000000000000",
+  "workspacePaths": ["/tmp/axon"],
+  "cwd": "/tmp/axon",
+  "transcriptPath": "/tmp/axon/transcript.jsonl",
+  "artifactDirectoryPath": "/tmp/axon",
+  "modelName": "gemini-4-carbon-high",
+  "lastUserInput": "Read the file a.txt and tell me its contents in one word.",
+  "toolCall": { "args": { "Path": "/tmp/axon/a.txt" }, "id": "call_1", "name": "read_file" },
+  "stepIdx": 2
+}

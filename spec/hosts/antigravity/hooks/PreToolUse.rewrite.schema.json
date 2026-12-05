@@ -1,0 +1,23 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "antigravity PreToolUse rewrite",
+  "type": "object",
+  "required": [
+    "decision",
+    "overwrite"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "decision": {
+      "enum": [
+        "allow"
+      ]
+    },
+    "overwrite": {
+      "type": "object"
+    },
+    "reason": {
+      "type": "string"
+    }
+  }
+}
