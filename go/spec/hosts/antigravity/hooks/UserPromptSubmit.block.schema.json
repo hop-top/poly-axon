@@ -1,0 +1,20 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "antigravity UserPromptSubmit block",
+  "type": "object",
+  "required": [
+    "injectSteps",
+    "terminationBehavior"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "injectSteps": {
+      "type": "array"
+    },
+    "terminationBehavior": {
+      "enum": [
+        "terminate"
+      ]
+    }
+  }
+}

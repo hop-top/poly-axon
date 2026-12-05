@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "antigravity Stop allow",
+  "type": "object",
+  "required": [
+    "decision"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "decision": {
+      "type": "string",
+      "not": {
+        "enum": [
+          "continue"
+        ]
+      }
+    },
+    "reason": {
+      "type": "string"
+    }
+  }
+}

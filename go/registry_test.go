@@ -58,9 +58,9 @@ func TestDirectoryNameMatchesHostName(t *testing.T) {
 	}
 }
 
-func TestHookedHostsAreEight(t *testing.T) {
-	if n := len(HookedHosts()); n != 8 {
-		t.Fatalf("got %d hooked hosts, want 8", n)
+func TestHookedHostsAreNine(t *testing.T) {
+	if n := len(HookedHosts()); n != 9 {
+		t.Fatalf("got %d hooked hosts, want 9", n)
 	}
 }
 

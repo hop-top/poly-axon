@@ -65,6 +65,28 @@ var volatileString = map[string]string{
 // reported while dropping the machine-specific prefix. FileChanged's
 // "path" is the one such key in the committed tree
 // (spec/fixtures/hosts/opencode/FileChanged.input.json: "/tmp/axon/file.txt").
+// hostVolatile adds per-host top-level keys to volatileString for hosts
+// whose wire names differ. antigravity (agy) uses camelCase keys:
+// conversationId and rootConversationId are session ids, transcriptPath
+// the transcript file, artifactDirectoryPath a per-conversation directory
+// (normalized to Cwd). workspacePaths is an array and is handled in scrub.
+// toolCall.id, modelName and lastUserInput stay as recorded: they are
+// payload, not envelope identity.
+var hostVolatile = map[string]map[string]string{
+	axon.HostAntigravity: {
+		"conversationId":        SessionID,
+		"rootConversationId":    SessionID,
+		"transcriptPath":        TranscriptPath,
+		"artifactDirectoryPath": Cwd,
+	},
+}
+
+// hostVolatileArray names top-level array-of-path keys per host that are
+// replaced by a one-element array holding Cwd.
+var hostVolatileArray = map[string]map[string]bool{
+	axon.HostAntigravity: {"workspacePaths": true},
+}
+
 var cwdPrefixed = map[string]bool{"path": true}
 
 // dropVolatile names top-level keys whose value is a timestamp or another
@@ -113,6 +135,14 @@ var leadOrder = map[string][]string{
 		"hook_event_name", "session_id", "cwd", "transcript_path",
 		"tool_name", "tool_input", "tool_response", "prompt",
 	},
+	axon.HostAntigravity: {
+		"hookEventName", "conversationId", "rootConversationId",
+		"workspacePaths", "cwd", "transcriptPath", "artifactDirectoryPath",
+		"modelName", "lastUserInput",
+		"toolCall", "stepIdx", "invocationNum", "initialNumSteps",
+		"executionNum", "terminationReason", "error", "result",
+		"fullyIdle", "continuationActive",
+	},
 	axon.HostOpencode: {
 		"type", "session_id",
 		"tool", "input", "output", "prompt",
@@ -141,7 +171,7 @@ func Normalize(host string, ev axon.Event, raw []byte) ([]byte, error) {
 	if err != nil {
 		return nil, fmt.Errorf("capture: %s/%s: envelope is not a JSON object: %w", host, ev, err)
 	}
-	scrubbed := scrub(doc)
+	scrubbed := scrub(host, doc)
 	scrubbed.keys = keyOrder(host, ev, scrubbed)
 	var buf bytes.Buffer
 	if err := writeObject(&buf, scrubbed, ""); err != nil {
@@ -155,7 +185,7 @@ func Normalize(host string, ev axon.Event, raw []byte) ([]byte, error) {
 // Nested values are left exactly as recorded: a session id inside a
 // tool_input is part of the payload shape being captured, and rewriting it
 // would edit the evidence.
-func scrub(doc *object) *object {
+func scrub(host string, doc *object) *object {
 	out := &object{values: make(map[string]any, len(doc.keys))}
 	for _, k := range doc.keys {
 		v := doc.get(k)
@@ -165,7 +195,17 @@ func scrub(doc *object) *object {
 		case cwdPrefixed[k]:
 			out.set(k, cwdPrefix(v))
 		default:
-			if ph, ok := volatileString[k]; ok {
+			if hostVolatileArray[host][k] {
+				if _, isArr := v.([]any); isArr {
+					out.set(k, []any{Cwd})
+					continue
+				}
+			}
+			ph, ok := volatileString[k]
+			if hp, hok := hostVolatile[host][k]; hok {
+				ph, ok = hp, true
+			}
+			if ok {
 				if _, isString := v.(string); isString {
 					out.set(k, ph)
 					continue

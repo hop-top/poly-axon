@@ -331,11 +331,11 @@ directory (or an equivalent host allowlist it maintains), never on
 `host.yaml`'s `hooks:` boolean alone — that boolean answers a capabilities
 question, not a filesystem-layout question.
 
-Only 4 of the 8 hooked-capability hosts currently have a `hooks/` directory:
-`claude`, `codex`, `gemini`, `opencode`. Each has fixtures in
-`fixtures/hosts/<name>/`. Only these four hosts have registered Go codecs
+Only 5 of the 9 hooked-capability hosts currently have a `hooks/` directory:
+`antigravity`, `claude`, `codex`, `gemini`, `opencode`. Each has fixtures in
+`fixtures/hosts/<name>/`. Only these five hosts have registered Go codecs
 today (`hooks.Registered()`); this is the set a binding's hook-codec layer
-needs to cover to match current parity, not all 17 hosts and not all 8
+needs to cover to match current parity, not all 17 hosts and not all 9
 hook-capable hosts.
 
 ## 5. JSON Schema dialect

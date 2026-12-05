@@ -1,0 +1,10 @@
+{
+  "injectSteps": [
+    {
+      "errorMessage": {
+        "userMessage": "Prompt blocked by policy."
+      }
+    }
+  ],
+  "terminationBehavior": "terminate"
+}

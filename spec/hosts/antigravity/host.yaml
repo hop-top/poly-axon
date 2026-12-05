@@ -4,3 +4,8 @@ status: active
 binaries: [agy]
 store_roots:
   data: ~/Library/Application Support/Antigravity/
+hook_config_paths: [".agents/hooks.json", "~/.gemini/config/hooks.json"]
+# No exit-code contract: agy ignores the exit status of a hook (exit 2 + stderr
+# did not block a tool call in agy 1.5.23, probed 2026-12-05); decisions travel as JSON only.
+envelope_discriminator: hookEventName
+hooks: true

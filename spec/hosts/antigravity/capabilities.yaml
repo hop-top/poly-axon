@@ -1,0 +1,106 @@
+# Antigravity CLI (agy) adapter capabilities.
+# Source: antigravity.google/docs/hooks (read 2026-12-05) plus envelopes
+# captured from agy 1.5.23 on 2026-12-05 (SessionStart, PreInvocation,
+# PreToolUse, PostToolUse, PostInvocation, Stop).
+# agy raises six hook events: SessionStart, PreToolUse, PostToolUse,
+# PreInvocation, PostInvocation, Stop. PostInvocation (after each model
+# call) has no canonical event and is not listed. Tool events are matched on
+# the tool name (run_command, read_file, write_file, edit_file, ...), so
+# every tool-derived canonical event is a matcher recipe on PreToolUse or
+# PostToolUse.
+host: antigravity
+host_version_range: ">=1.5.23"
+
+native:
+  - { host_event: SessionStart, event: SessionStart }
+  - { host_event: PreToolUse, event: PreToolUse }
+  - { host_event: PostToolUse, event: PostToolUse }
+  - { host_event: Stop, event: Stop }
+
+close:
+  - { host_event: PreInvocation, event: UserPromptSubmit, note: "fires before every model call, not once per user prompt; lastUserInput carries the latest user message" }
+
+synthesized:
+  PostToolUseFailure:
+    technique: matcher
+    source: PostToolUse
+    pattern: "error is non-empty"
+    cost: low
+  PermissionRequest:
+    technique: matcher
+    source: PreToolUse
+    pattern: "hook decision is ask or force_ask"
+    cost: low
+  SubagentStart:
+    technique: matcher
+    source: PreToolUse
+    pattern: "toolCall.name=invoke_subagent|define_subagent"
+    cost: low
+  SubagentStop:
+    technique: matcher
+    source: PostToolUse
+    pattern: "toolCall.name=invoke_subagent"
+    cost: low
+  TaskCreated:
+    technique: matcher
+    source: PreToolUse
+    pattern: "toolCall.name=manage_task"
+    cost: low
+  TaskCompleted:
+    technique: matcher
+    source: PostToolUse
+    pattern: "toolCall.name=manage_task, completed status in args"
+    cost: medium
+  InstructionsLoaded:
+    technique: matcher
+    source: PostToolUse
+    pattern: "toolCall.name=read_file, Path matches AGENTS.md|GEMINI.md|rules/*.md"
+    cost: low
+  ConfigChange:
+    technique: matcher
+    source: PostToolUse
+    pattern: "toolCall.name=write_file|edit_file, Path matches settings.json|hooks.json|mcp_config.json"
+    cost: low
+  CwdChanged:
+    technique: matcher
+    source: PostToolUse
+    pattern: "toolCall.name=run_command, CommandLine matches ^cd\\b"
+    cost: low
+  FileChanged:
+    technique: matcher
+    source: PostToolUse
+    pattern: "toolCall.name=write_file|edit_file"
+    cost: low
+  WorktreeCreate:
+    technique: matcher
+    source: PostToolUse
+    pattern: "toolCall.name=run_command, CommandLine matches worktree add|git hop add"
+    cost: low
+  WorktreeRemove:
+    technique: matcher
+    source: PostToolUse
+    pattern: "toolCall.name=run_command, CommandLine matches worktree remove|git hop remove"
+    cost: low
+  Elicitation:
+    technique: matcher
+    source: PreToolUse
+    pattern: "toolCall.name=call_mcp_tool|mcp_.*"
+    cost: low
+  ElicitationResult:
+    technique: matcher
+    source: PostToolUse
+    pattern: "toolCall.name=call_mcp_tool|mcp_.*"
+    cost: low
+  StopFailure:
+    technique: matcher
+    source: Stop
+    pattern: "terminationReason=ERROR"
+    cost: low
+
+unsupported:
+  - SessionEnd
+  - PermissionDenied
+  - Notification
+  - TeammateIdle
+  - PreCompact
+  - PostCompact

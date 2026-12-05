@@ -147,7 +147,7 @@ $ axon hosts
 NAME          STATUS  HOOKS  ALIASES      BINARIES
 aider         active  yes                 aider
 amp           active  no                  amp
-antigravity   active  no                  agy
+antigravity   active  yes                 agy
 claude        active  yes    claude-code  claude
 codex         active  yes    codex-cli    codex
 copilot       active  no                  copilot
@@ -164,7 +164,7 @@ vibe          active  yes                 vibe
 windsurf      active  no                  windsurf
 ```
 
-Eight of the seventeen hosts (`hooks: yes`) carry a full capability map,
+Nine of the seventeen hosts (`hooks: yes`) carry a full capability map,
 hook schemas, and fixtures; the rest are identity-only entries (name,
 binaries, store roots) with no hook surface yet. See
 [`docs/adding-a-host.md`](docs/adding-a-host.md) to add one.
@@ -204,6 +204,7 @@ report it).
 | `opencode` | yes | yes | yes | yes | 10 | 2 | 11 | 3 |
 | `gemini` | yes | yes | yes | yes | 8 | 2 | 14 | 2 |
 | `codex` | yes | yes | yes | yes | 3 | 2 | 10 | 11 |
+| `antigravity` | yes | yes | yes | yes | 4 | 1 | 15 | 6 |
 | `goose` | yes | yes | yes | — | 11 | 2 | 9 | 4 |
 | `vibe` | yes | yes | yes | — | 6 | 2 | 6 | 12 |
 | `openhands` | yes | — | yes | — | 5 | 1 | 14 | 6 |
@@ -214,9 +215,16 @@ report it).
 | `kimi` | yes | yes | — | — | — | — | — | — |
 | `qwen` | yes | yes | — | — | — | — | — | — |
 | `amp` | yes | — | — | — | — | — | — | — |
-| `antigravity` | yes | — | — | — | — | — | — | — |
 | `tabnine` | yes | — | — | — | — | — | — | — |
 | `windsurf` | yes | — | — | — | — | — | — | — |
+
+`gemini` and `antigravity` are separate hosts. Gemini CLI stays supported
+for Code Assist and API-key users; Google moved the free and Google AI
+Pro/Ultra tiers to the Antigravity CLI (`agy`) on 2026-06-18
+([announcement](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/)).
+`agy` hooks are a different protocol (camelCase envelopes, `hooks.json`,
+six events, decisions as JSON with the exit status ignored), so
+`antigravity` has its own capability map and codec.
 
 Read it live rather than trusting this table: `axon hosts` prints the
 identity and hooks columns, and `hooks.LoadCapabilities(host)` plus
@@ -229,7 +237,7 @@ also records why: no golden envelope has been captured from those hosts,
 so a codec written from the schema alone would only test axon against its
 own guesses. And `invoke`'s argv builders are Go-only — the TypeScript and
 Python bindings cover identity, events, capabilities, and hook codecs for
-the same 8 hosts, but not `invoke`.
+the same 5 hosts that have a codec, but not `invoke`.
 
 ## API
 

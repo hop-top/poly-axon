@@ -95,6 +95,13 @@ func SnippetFor(host string, argv []string, all bool) (Snippet, error) {
 		// than a key inside a larger settings document.
 		s.Body, err = codexHooksJSON(hostEvents, shellJoin(argv))
 		s.Language = "json"
+	case axon.HostAntigravity:
+		// agy reads hooks.json: top-level keys are hook names, each mapping
+		// event names to handlers. Tool events take matcher groups, the
+		// rest take handlers directly (antigravity.google/docs/hooks).
+		s.Body, err = antigravityHooksJSON(hostEvents, shellJoin(argv))
+		s.Language = "json"
+		s.Warning = "agy ignores a hook's exit status; a decision is JSON on stdout."
 	case axon.HostOpencode:
 		// OpenCode hooks are in-process plugin callbacks, not
 		// subprocesses: host.yaml omits exit_codes entirely and its
@@ -139,6 +146,24 @@ func codexHooksJSON(events []string, handlerCmd string) (string, error) {
 		}}
 	}
 	return marshalIndent(map[string]any{"hooks": hooksObj})
+}
+
+// antigravityHooksJSON builds the whole hooks.json document agy's
+// hook_config_paths points at. PreToolUse and PostToolUse take matcher
+// groups; SessionStart, PreInvocation, PostInvocation and Stop take a
+// handler list directly.
+func antigravityHooksJSON(events []string, handlerCmd string) (string, error) {
+	handler := map[string]any{"type": "command", "command": handlerCmd}
+	evObj := map[string]any{}
+	for _, ev := range events {
+		switch ev {
+		case "PreToolUse", "PostToolUse":
+			evObj[ev] = []any{map[string]any{"matcher": "*", "hooks": []any{handler}}}
+		default:
+			evObj[ev] = []any{handler}
+		}
+	}
+	return marshalIndent(map[string]any{"axon-capture": evObj})
 }
 
 // opencodePlugin builds the plugin module opencode's second
