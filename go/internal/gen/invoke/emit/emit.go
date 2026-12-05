@@ -163,7 +163,7 @@ fmt.Println(spec.Path, spec.Args)
 
 const readmeFooter = `## Adapters
 
-One package per CLI under ` + "`adapters/<name>`" + `: claude, codex, copilot,
+One package per CLI under ` + "`adapters/<name>`" + `: antigravity, claude, codex, copilot,
 crush, cursoragent, gemini, goose, kimi, opencode, qwen, vibe. Each
 adapter README documents the per-CLI flag mapping, shim inventory,
 anti-shim refusals and recognized ` + "`Config`" + ` keys.

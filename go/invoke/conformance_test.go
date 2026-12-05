@@ -7,6 +7,7 @@ import (
 
 	"hop.top/axon"
 	"hop.top/axon/invoke"
+	"hop.top/axon/invoke/adapters/antigravity"
 	"hop.top/axon/invoke/adapters/claude"
 	"hop.top/axon/invoke/adapters/codex"
 	"hop.top/axon/invoke/adapters/copilot"
@@ -29,6 +30,7 @@ import (
 // until invoke.Register() is wired up, which may move it into the
 // package itself.
 var allAdapters = []invoke.InvocationAdapter{
+	antigravity.New(),
 	claude.New(),
 	codex.New(),
 	copilot.New(),

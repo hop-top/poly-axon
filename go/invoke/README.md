@@ -46,30 +46,30 @@ slice via `internal/gen/invoke`. Run `go generate ./...` to
 regenerate; `make generate-check` fails on a non-empty diff.
 
 <!-- parity:start -->
-| Universal | claude | codex | copilot | crush | cursor-agent | gemini | goose | kimi | opencode | qwen | vibe |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| `ModeRun` | N | N | N | N | N | N | N | N | N | N | N |
-| `ModeInteractive` | N | N | N | N | N | N | N | N | N | N | N |
-| `ModeResume` | N | N | N | N | N | N | N | N | N | N | N |
-| `Continue` | N | N | N | N | N | N | N | N | N | N | N |
-| `Fork` | N | N | U | U | U | U | N | U | N | U | U |
-| `CWD` | N | N | N | N | N | N | N | N | N | N | N |
-| `Model` | N | N | N | N | N | N | N | N | N | N | U |
-| `Agent` | N | U | N | U | U | U | S | N | N | U | N |
-| `OutputText` | N | N | N | N | N | N | N | N | N | N | N |
-| `OutputJSON` | N | S | S | U | N | N | N | S | S | N | N |
-| `OutputStreamJSON` | N | N | N | U | N | N | N | N | N | N | N |
-| `SandboxReadOnly` | S | N | U | U | U | S | U | U | U | S | U |
-| `SandboxWorkspaceWrite` | S | N | U | U | U | S | U | U | U | S | U |
-| `SandboxDangerFullAccess` | D | D | D | D | D | D | U | U | D | D | U |
-| `ApprovalAsk` | N | N | N | N | N | N | N | N | N | N | N |
-| `ApprovalPlan` | N | S | U | U | U | N | U | N | U | N | S |
-| `ApprovalAutoEdit` | N | U | U | U | U | N | U | U | U | N | S |
-| `ApprovalAutoAll` | D | D | D | D | D | D | U | D | D | D | D |
-| `ApprovalNever` | S | N | U | U | U | U | U | U | U | U | U |
-| `AddDirs` | N | N | N | S | S | N | S | N | S | N | S |
-| `Files` | S | S | S | S | S | S | S | S | N | S | S |
-| `Images` | S | N | S | S | S | S | S | S | S | S | S |
+| Universal | antigravity | claude | codex | copilot | crush | cursor-agent | gemini | goose | kimi | opencode | qwen | vibe |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `ModeRun` | N | N | N | N | N | N | N | N | N | N | N | N |
+| `ModeInteractive` | N | N | N | N | N | N | N | N | N | N | N | N |
+| `ModeResume` | N | N | N | N | N | N | N | N | N | N | N | N |
+| `Continue` | N | N | N | N | N | N | N | N | N | N | N | N |
+| `Fork` | U | N | N | U | U | U | U | N | U | N | U | U |
+| `CWD` | N | N | N | N | N | N | N | N | N | N | N | N |
+| `Model` | N | N | N | N | N | N | N | N | N | N | N | U |
+| `Agent` | N | N | U | N | U | U | U | S | N | N | U | N |
+| `OutputText` | N | N | N | N | N | N | N | N | N | N | N | N |
+| `OutputJSON` | N | N | S | S | U | N | N | N | S | S | N | N |
+| `OutputStreamJSON` | N | N | N | N | U | N | N | N | N | N | N | N |
+| `SandboxReadOnly` | S | S | N | U | U | U | S | U | U | U | S | U |
+| `SandboxWorkspaceWrite` | S | S | N | U | U | U | S | U | U | U | S | U |
+| `SandboxDangerFullAccess` | D | D | D | D | D | D | D | U | U | D | D | U |
+| `ApprovalAsk` | S | N | N | N | N | N | N | N | N | N | N | N |
+| `ApprovalPlan` | N | N | S | U | U | U | N | U | N | U | N | S |
+| `ApprovalAutoEdit` | N | N | U | U | U | U | N | U | U | U | N | S |
+| `ApprovalAutoAll` | D | D | D | D | D | D | D | U | D | D | D | D |
+| `ApprovalNever` | U | S | N | U | U | U | U | U | U | U | U | U |
+| `AddDirs` | N | N | N | N | S | S | N | S | N | S | N | S |
+| `Files` | S | S | S | S | S | S | S | S | S | N | S | S |
+| `Images` | S | S | N | S | S | S | S | S | S | S | S | S |
 
 Legend: `N` native · `S` shim · `U` unsupported · `D` dangerous (opt-in required).
 <!-- parity:end -->
@@ -77,29 +77,29 @@ Legend: `N` native · `S` shim · `U` unsupported · `D` dangerous (opt-in requi
 ## Tool capability parity
 
 <!-- tools:start -->
-| Tool | claude | codex | copilot | crush | cursor-agent | gemini | goose | kimi | opencode | qwen | vibe |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| `shell.exec` | N | N | N | N | N | N | N | N | N | N | N |
-| `file.read` | N | S | N | N | N | N | N | N | N | N | N |
-| `file.write` | N | S | N | N | N | N | N | N | N | N | N |
-| `file.edit` | N | N | N | N | N | N | N | N | N | N | N |
-| `file.search` | N | S | N | S | S | N | S | S | N | N | S |
-| `web.search` | N | N | S | U | U | N | S | S | S | S | U |
-| `web.fetch` | N | S | N | U | U | N | S | S | N | S | U |
-| `todo.write` | N | U | U | U | U | S | U | U | N | U | U |
-| `task.spawn` | N | U | U | U | U | S | U | U | N | U | U |
-| `plan.update` | U | N | U | U | U | U | U | U | U | U | S |
-| `mcp.call` | N | N | N | S | N | N | N | N | N | N | U |
-| `image.read` | S | N | U | U | U | N | U | U | S | S | U |
-| `browser.operate` | S | U | U | U | U | U | U | U | U | U | U |
-| `user.message` | N | U | N | U | U | U | U | N | U | U | U |
+| Tool | antigravity | claude | codex | copilot | crush | cursor-agent | gemini | goose | kimi | opencode | qwen | vibe |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `shell.exec` | N | N | N | N | N | N | N | N | N | N | N | N |
+| `file.read` | N | N | S | N | N | N | N | N | N | N | N | N |
+| `file.write` | N | N | S | N | N | N | N | N | N | N | N | N |
+| `file.edit` | N | N | N | N | N | N | N | N | N | N | N | N |
+| `file.search` | S | N | S | N | S | S | N | S | S | N | N | S |
+| `web.search` | N | N | N | S | U | U | N | S | S | S | S | U |
+| `web.fetch` | U | N | S | N | U | U | N | S | S | N | S | U |
+| `todo.write` | S | N | U | U | U | U | S | U | U | N | U | U |
+| `task.spawn` | N | N | U | U | U | U | S | U | U | N | U | U |
+| `plan.update` | U | U | N | U | U | U | U | U | U | U | U | S |
+| `mcp.call` | N | N | N | N | S | N | N | N | N | N | N | U |
+| `image.read` | S | S | N | U | U | U | N | U | U | S | S | U |
+| `browser.operate` | N | S | U | U | U | U | U | U | U | U | U | U |
+| `user.message` | N | N | U | N | U | U | U | U | N | U | U | U |
 
 Legend: `N` native · `S` shim · `U` unsupported.
 <!-- tools:end -->
 
 ## Adapters
 
-One package per CLI under `adapters/<name>`: claude, codex, copilot,
+One package per CLI under `adapters/<name>`: antigravity, claude, codex, copilot,
 crush, cursoragent, gemini, goose, kimi, opencode, qwen, vibe. Each
 adapter README documents the per-CLI flag mapping, shim inventory,
 anti-shim refusals and recognized `Config` keys.
