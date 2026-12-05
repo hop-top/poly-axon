@@ -26,7 +26,7 @@ from axon import get, validate
 from axon.hooks import Action, codec_for
 from axon.hooks.hosts import all as _all  # noqa: F401  (registers the four codecs)
 
-HOOKED_HOSTS = ["claude", "codex", "gemini", "opencode"]
+HOOKED_HOSTS = ["antigravity", "claude", "codex", "gemini", "opencode"]
 
 ACTIONS: list[Action] = ["allow", "warn", "block", "rewrite"]
 
@@ -86,7 +86,7 @@ class TestFixturesRoundTripAndValidate:
         (e.g. a typo in HOOKED_HOSTS, or a directory glob that matched
         nothing) fails loudly instead of quietly running zero cases.
         """
-        assert len(_ENTRIES) == 42
+        assert len(_ENTRIES) == 57
 
     @pytest.mark.parametrize("host,entry", _ENTRIES, ids=[f"{h}/{e}" for h, e in _ENTRIES])
     def test_fixture(self, host: str, entry: str) -> None:

@@ -592,5 +592,130 @@
     },
     "call": "resolve",
     "id": "resolve/unknown"
+  },
+  {
+    "args": {
+      "event": "PreToolUse",
+      "host": "antigravity"
+    },
+    "call": "capability_level",
+    "id": "capability_level/antigravity/PreToolUse"
+  },
+  {
+    "args": {
+      "event": "UserPromptSubmit",
+      "host": "antigravity"
+    },
+    "call": "capability_level",
+    "id": "capability_level/antigravity/UserPromptSubmit"
+  },
+  {
+    "args": {
+      "event": "Stop",
+      "host": "antigravity"
+    },
+    "call": "capability_level",
+    "id": "capability_level/antigravity/Stop"
+  },
+  {
+    "args": {
+      "event": "SessionEnd",
+      "host": "antigravity"
+    },
+    "call": "capability_level",
+    "id": "capability_level/antigravity/SessionEnd"
+  },
+  {
+    "args": {
+      "event": "UserPromptSubmit",
+      "host": "antigravity"
+    },
+    "call": "host_event",
+    "id": "host_event/antigravity/UserPromptSubmit"
+  },
+  {
+    "args": {
+      "fixture": "PreToolUse.input.json",
+      "host": "antigravity"
+    },
+    "call": "encode_input",
+    "id": "encode_input/antigravity/PreToolUse"
+  },
+  {
+    "args": {
+      "fixture": "PostToolUse.input.json",
+      "host": "antigravity"
+    },
+    "call": "encode_input",
+    "id": "encode_input/antigravity/PostToolUse"
+  },
+  {
+    "args": {
+      "fixture": "UserPromptSubmit.input.json",
+      "host": "antigravity"
+    },
+    "call": "encode_input",
+    "id": "encode_input/antigravity/UserPromptSubmit"
+  },
+  {
+    "args": {
+      "fixture": "Stop.input.json",
+      "host": "antigravity"
+    },
+    "call": "encode_input",
+    "id": "encode_input/antigravity/Stop"
+  },
+  {
+    "args": {
+      "fixture": "SessionStart.input.json",
+      "host": "antigravity"
+    },
+    "call": "encode_input",
+    "id": "encode_input/antigravity/SessionStart"
+  },
+  {
+    "args": {
+      "exit": 0,
+      "fixture": "PreToolUse.block.json",
+      "host": "antigravity"
+    },
+    "call": "decode_decision",
+    "id": "decode_decision/antigravity/PreToolUse.block"
+  },
+  {
+    "args": {
+      "exit": 0,
+      "fixture": "PreToolUse.warn.json",
+      "host": "antigravity"
+    },
+    "call": "decode_decision",
+    "id": "decode_decision/antigravity/PreToolUse.warn"
+  },
+  {
+    "args": {
+      "exit": 0,
+      "fixture": "PreToolUse.rewrite.json",
+      "host": "antigravity"
+    },
+    "call": "decode_decision",
+    "id": "decode_decision/antigravity/PreToolUse.rewrite"
+  },
+  {
+    "args": {
+      "exit": 0,
+      "fixture": "Stop.block.json",
+      "host": "antigravity"
+    },
+    "call": "decode_decision",
+    "id": "decode_decision/antigravity/Stop.block"
+  },
+  {
+    "args": {
+      "exit": 0,
+      "fixture": "UserPromptSubmit.block.json",
+      "host": "antigravity"
+    },
+    "call": "decode_decision",
+    "id": "decode_decision/antigravity/UserPromptSubmit.block"
   }
 ]
