@@ -7,6 +7,7 @@ import (
 	"sort"
 
 	"hop.top/axon/invoke"
+	"hop.top/axon/invoke/adapters/antigravity"
 	"hop.top/axon/invoke/adapters/claude"
 	"hop.top/axon/invoke/adapters/codex"
 	"hop.top/axon/invoke/adapters/copilot"
@@ -23,7 +24,7 @@ import (
 // Adapters returns every built-in adapter, sorted by CLI() name.
 func Adapters() []invoke.InvocationAdapter {
 	list := []invoke.InvocationAdapter{
-		claude.New(), codex.New(), copilot.New(), crush.New(),
+		antigravity.New(), claude.New(), codex.New(), copilot.New(), crush.New(),
 		cursoragent.New(), gemini.New(), goose.New(), kimi.New(),
 		opencode.New(), qwen.New(), vibe.New(),
 	}

@@ -7,6 +7,7 @@ One `InvocationAdapter` per agent CLI, each translating the universal
 
 | Path | What it is | Start here when |
 |------|------------|-----------------|
+| [`antigravity/`](antigravity/README.md) | `agy` (Antigravity CLI) | you launch Antigravity |
 | [`claude/`](claude/README.md) | `claude` (Claude Code) | you launch Claude Code |
 | [`codex/`](codex/README.md) | `codex` (OpenAI Codex CLI) | you launch Codex |
 | [`copilot/`](copilot/README.md) | `copilot` (GitHub Copilot CLI) | you launch Copilot |

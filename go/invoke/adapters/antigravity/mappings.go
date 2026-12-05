@@ -1,0 +1,46 @@
+package antigravity
+
+import "hop.top/axon/invoke"
+
+func (Adapter) Mappings() []invoke.OptionMapping {
+	return []invoke.OptionMapping{
+		{Universal: "ModeRun", Support: invoke.MappingNative, Native: []string{"-p/--print <prompt>"}},
+		{Universal: "ModeInteractive", Support: invoke.MappingNative,
+			Native: []string{"(default)", "-i/--prompt-interactive <prompt>"}},
+		{Universal: "ModeResume", Support: invoke.MappingNative, Native: []string{"-r/--conversation <id>"}},
+		{Universal: "Continue", Support: invoke.MappingNative, Native: []string{"-c/--continue"}},
+		{Universal: "Fork", Support: invoke.MappingUnsupported, Native: nil,
+			Notes: "no fork flag; resume plus fresh session would lose lineage"},
+		{Universal: "CWD", Support: invoke.MappingNative, Native: []string{"CommandSpec.Dir"},
+			Notes: "no --cd flag; CWD applied via process working directory"},
+		{Universal: "Model", Support: invoke.MappingNative, Native: []string{"--model"}},
+		{Universal: "Agent", Support: invoke.MappingNative, Native: []string{"--agent"}},
+		{Universal: "OutputText", Support: invoke.MappingNative, Native: []string{"(default)"}},
+		{Universal: "OutputJSON", Support: invoke.MappingNative, Native: []string{"--output-format json"},
+			Notes: "print mode only"},
+		{Universal: "OutputStreamJSON", Support: invoke.MappingNative, Native: []string{"--output-format stream-json"},
+			Notes: "print mode only"},
+		{Universal: "SandboxReadOnly", Support: invoke.MappingShim, Native: []string{"--mode plan"},
+			Notes: "plan mode is read-only by convention, not a sandbox"},
+		{Universal: "SandboxWorkspaceWrite", Support: invoke.MappingShim, Native: []string{"--sandbox (boolean)"},
+			Notes: "boolean terminal-restriction flag; not a tier"},
+		{Universal: "SandboxDangerFullAccess", Support: invoke.MappingDangerous,
+			Native: []string{"--dangerously-skip-permissions"},
+			Notes:  "requires Config[\"uxp.allow_dangerous\"]=\"true\""},
+		{Universal: "ApprovalAsk", Support: invoke.MappingShim, Native: []string{"(default)"},
+			Notes: "no ask-every-time flag; default Agent Mode is auto"},
+		{Universal: "ApprovalPlan", Support: invoke.MappingNative, Native: []string{"--mode plan"}},
+		{Universal: "ApprovalAutoEdit", Support: invoke.MappingNative, Native: []string{"--mode accept-edits"}},
+		{Universal: "ApprovalAutoAll", Support: invoke.MappingDangerous,
+			Native: []string{"--dangerously-skip-permissions"},
+			Notes:  "requires Config[\"uxp.allow_dangerous\"]=\"true\""},
+		{Universal: "ApprovalNever", Support: invoke.MappingUnsupported, Native: nil,
+			Notes: "no equivalent to claude's dontAsk; refuse rather than shim ambiguously"},
+		{Universal: "AddDirs", Support: invoke.MappingNative, Native: []string{"--add-dir <dir> (repeatable)"}},
+		{Universal: "Files", Support: invoke.MappingShim,
+			Native: []string{"S-1+S-3 (parent-dir reduce → --add-dir + prompt-block)"},
+			Notes:  "no per-file flag; agy accepts directory scope only"},
+		{Universal: "Images", Support: invoke.MappingShim, Native: []string{"S-3 (prompt-block)"},
+			Notes: "no headless image flag; --print is text-only"},
+	}
+}
