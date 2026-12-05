@@ -21,7 +21,7 @@ import "../../src/hooks/hosts/all";
 //     byte-equal rule this task's per-codec tests pin separately for the
 //     specific cases §8 names, e.g. claude/codex SessionStart.allow).
 
-const HOOKED_HOSTS = ["claude", "codex", "gemini", "opencode"];
+const HOOKED_HOSTS = ["antigravity", "claude", "codex", "gemini", "opencode"];
 
 const ACTIONS: Action[] = ["allow", "warn", "block", "rewrite"];
 

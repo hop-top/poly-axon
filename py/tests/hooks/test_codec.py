@@ -15,8 +15,8 @@ class TestCodecRegistry:
     def test_codec_for_returns_none_for_an_unknown_host(self) -> None:
         assert codec_for("not-a-real-host") is None
 
-    def test_registered_hosts_is_exactly_the_four_hooked_hosts_with_a_codec_today_sorted(self) -> None:
-        assert registered_hosts() == ["claude", "codex", "gemini", "opencode"]
+    def test_registered_hosts_is_exactly_the_five_hooked_hosts_with_a_codec_today_sorted(self) -> None:
+        assert registered_hosts() == ["antigravity", "claude", "codex", "gemini", "opencode"]
 
     def test_every_registered_codec_host_matches_its_registry_key(self) -> None:
         for name in registered_hosts():

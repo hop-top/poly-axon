@@ -15,8 +15,8 @@ describe("codec registry", () => {
     expect(codecFor("not-a-real-host")).toBeUndefined();
   });
 
-  it("registeredHosts is exactly the four hooked hosts with a codec today, sorted", () => {
-    expect(registeredHosts()).toEqual(["claude", "codex", "gemini", "opencode"]);
+  it("registeredHosts is exactly the five hooked hosts with a codec today, sorted", () => {
+    expect(registeredHosts()).toEqual(["antigravity", "claude", "codex", "gemini", "opencode"]);
   });
 
   it("every registered codec's host() matches its registry key", () => {

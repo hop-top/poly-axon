@@ -51,8 +51,8 @@ describe("registry", () => {
     }
   });
 
-  it("hooked hosts count is 8 (TestHookedHostsAreEight)", () => {
-    expect(hookedHosts()).toHaveLength(8);
+  it("hooked hosts count is 9 (TestHookedHostsAreNine)", () => {
+    expect(hookedHosts()).toHaveLength(9);
   });
 
   it("hooked hosts all carry hooks: true", () => {

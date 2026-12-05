@@ -51,9 +51,9 @@ class TestRegistry:
                 assert owner is None, f"alias {a} of {h.name} collides with {owner}"
                 seen[a] = h.name
 
-    def test_hooked_hosts_count_is_8(self) -> None:
+    def test_hooked_hosts_count_is_9(self) -> None:
         """TestHookedHostsAreEight."""
-        assert len(hooked_hosts()) == 8
+        assert len(hooked_hosts()) == 9
 
     def test_hooked_hosts_all_carry_hooks_true(self) -> None:
         for h in hooked_hosts():
